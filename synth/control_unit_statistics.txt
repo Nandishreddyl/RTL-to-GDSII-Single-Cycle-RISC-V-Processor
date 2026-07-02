@@ -1,0 +1,19 @@
+33. Printing statistics.
+
+=== control_unit ===
+
+   Number of wires:                 37
+   Number of wire bits:             45
+   Number of public wires:           9
+   Number of public wire bits:      17
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 37
+     $_ANDNOT_                       9
+     $_AND_                          1
+     $_NAND_                         3
+     $_NOR_                          3
+     $_ORNOT_                        3
+     $_OR_                          18
+

@@ -1,0 +1,18 @@
+42. Printing statistics.
+
+=== write_back ===
+
+   Number of wires:                169
+   Number of wire bits:            294
+   Number of public wires:           5
+   Number of public wire bits:     130
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                196
+     $_ANDNOT_                     159
+     $_NAND_                         1
+     $_NOR_                          1
+     $_ORNOT_                       33
+     $_OR_                           2
+

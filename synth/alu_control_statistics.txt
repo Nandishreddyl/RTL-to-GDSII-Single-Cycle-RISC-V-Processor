@@ -1,0 +1,18 @@
+30. Printing statistics.
+
+=== alu_control ===
+
+   Number of wires:                 62
+   Number of wire bits:             74
+   Number of public wires:           4
+   Number of public wire bits:      16
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 62
+     $_ANDNOT_                      15
+     $_NAND_                         2
+     $_NOR_                          4
+     $_ORNOT_                       10
+     $_OR_                          31
+

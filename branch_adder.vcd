@@ -1,0 +1,44 @@
+$date
+	Mon Jun 29 10:12:02 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module branch_adder_tb $end
+$var wire 32 ! branch_address [31:0] $end
+$var reg 32 " immediate [31:0] $end
+$var reg 32 # pc [31:0] $end
+$scope module uut $end
+$var wire 32 $ immediate [31:0] $end
+$var wire 32 % pc [31:0] $end
+$var wire 32 & branch_address [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b1000 &
+b0 %
+b1000 $
+b0 #
+b1000 "
+b1000 !
+$end
+#10000
+b1100 "
+b1100 $
+b11100 !
+b11100 &
+b10000 #
+b10000 %
+#20000
+b10100 "
+b10100 $
+b111100 !
+b111100 &
+b101000 #
+b101000 %
+#30000

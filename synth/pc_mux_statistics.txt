@@ -1,0 +1,14 @@
+40. Printing statistics.
+
+=== pc_mux ===
+
+   Number of wires:                 38
+   Number of wire bits:            162
+   Number of public wires:           6
+   Number of public wire bits:     130
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 64
+     $_MUX_                         64
+

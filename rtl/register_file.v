@@ -1,4 +1,4 @@
-module register_file (
+module register_file(
 
     input clk,
     input we,
@@ -14,29 +14,38 @@ module register_file (
 
 );
 
-reg [31:0] registers [0:31];
+    // 32 Registers (x0 - x31)
+    reg [31:0] registers [0:31];
 
-integer i;
+    integer i;
 
-initial begin
+    //------------------------------------------
+    // Initialize Registers
+    //------------------------------------------
+    initial begin
 
-    for(i=0; i<32; i=i+1)
-        registers[i] = 0;
+        for(i = 0; i < 32; i = i + 1)
+            registers[i] = 32'd0;
 
-    // Initial test values
+    end
 
-    registers[1] = 10;  // x1
-    registers[2] = 20;  // x2
+    //------------------------------------------
+    // Read Ports (Combinational)
+    //------------------------------------------
 
-end
+    assign read_data1 = (rs1 == 5'd0) ? 32'd0 : registers[rs1];
 
-assign read_data1 = registers[rs1];
-assign read_data2 = registers[rs2];
+    assign read_data2 = (rs2 == 5'd0) ? 32'd0 : registers[rs2];
 
-always @(posedge clk)
-begin
-    if(we && rd != 0)
-        registers[rd] <= write_data;
-end
+    //------------------------------------------
+    // Write Port (Synchronous)
+    //------------------------------------------
+
+    always @(posedge clk) begin
+
+        if(we && (rd != 5'd0))
+            registers[rd] <= write_data;
+
+    end
 
 endmodule

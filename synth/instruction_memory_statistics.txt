@@ -1,0 +1,20 @@
+37. Printing statistics.
+
+=== instruction_memory ===
+
+   Number of wires:                101
+   Number of wire bits:            194
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                115
+     $_ANDNOT_                      16
+     $_AND_                          3
+     $_MUX_                         19
+     $_NAND_                         2
+     $_NOT_                          5
+     $_ORNOT_                        4
+     $_OR_                          66
+

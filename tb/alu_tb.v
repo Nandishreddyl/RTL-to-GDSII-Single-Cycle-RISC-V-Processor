@@ -24,53 +24,32 @@ alu uut(
 initial
 begin
 
-    // ADD
-    A = 10;
-    B = 20;
-    ALUControl = 3'b000;
+// ADD
+A=10; B=20; ALUControl=4'b0000; #10;
 
-    #10;
+// SUB
+A=30; B=10; ALUControl=4'b0001; #10;
 
-    // SUB
-    A = 20;
-    B = 10;
-    ALUControl = 3'b001;
+// AND
+A=12; B=10; ALUControl=4'b0010; #10;
 
-    #10;
+// OR
+A=12; B=10; ALUControl=4'b0011; #10;
 
-    // AND
-    A = 10;
-    B = 12;
-    ALUControl = 3'b010;
+// XOR
+A=12; B=10; ALUControl=4'b0100; #10;
 
-    #10;
+// SLT
+A=5; B=8; ALUControl=4'b0101; #10;
 
-    // OR
-    A = 10;
-    B = 12;
-    ALUControl = 3'b011;
+// SLL
+A=5; B=2; ALUControl=4'b0110; #10;
 
-    #10;
+// SRL
+A=32; B=2; ALUControl=4'b0111; #10;
 
-    // XOR
-    A = 10;
-    B = 12;
-    ALUControl = 3'b100;
-
-    #10;
-
-    // SLT
-    A = 5;
-    B = 10;
-    ALUControl = 3'b101;
-
-    #10;
-
-    // Zero Flag Test
-    A = 10;
-    B = 10;
-    ALUControl = 3'b001;
-
+// SRA
+A=-16; B=2; ALUControl=4'b1000; #10;
     #10;
 
     $finish;

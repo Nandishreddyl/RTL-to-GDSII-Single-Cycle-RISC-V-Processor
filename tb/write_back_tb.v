@@ -2,66 +2,83 @@
 
 module write_back_tb;
 
-reg MemToReg;
+reg [1:0] ResultSrc;
 
 reg [31:0] alu_result;
 reg [31:0] memory_data;
+reg [31:0] pc_plus4;
 
 wire [31:0] write_data;
 
 write_back uut(
 
-    .MemToReg(MemToReg),
+.ResultSrc(ResultSrc),
 
-    .alu_result(alu_result),
-    .memory_data(memory_data),
+.alu_result(alu_result),
 
-    .write_data(write_data)
+.memory_data(memory_data),
+
+.pc_plus4(pc_plus4),
+
+.write_data(write_data)
 
 );
 
 initial begin
 
-    //--------------------------------
-    // ADD instruction
-    //--------------------------------
+alu_result = 32'd30;
+memory_data = 32'd100;
+pc_plus4 = 32'd40;
 
-    MemToReg = 0;
+//----------------------------
+// ALU
+//----------------------------
 
-    alu_result = 30;
-    memory_data = 55;
+ResultSrc = 2'b00;
 
-    #10;
+#10;
 
-    //--------------------------------
-    // LW instruction
-    //--------------------------------
+//----------------------------
+// MEMORY
+//----------------------------
 
-    MemToReg = 1;
+ResultSrc = 2'b01;
 
-    #10;
+#10;
 
-    $finish;
+//----------------------------
+// PC+4
+//----------------------------
 
-end
+ResultSrc = 2'b10;
 
-initial begin
+#10;
 
-    $monitor(
-    "Time=%0t MemToReg=%b ALU=%d MEM=%d WriteData=%d",
-    $time,
-    MemToReg,
-    alu_result,
-    memory_data,
-    write_data
-    );
+$finish;
 
 end
 
 initial begin
 
-    $dumpfile("write_back.vcd");
-    $dumpvars(0,write_back_tb);
+$monitor(
+
+"Time=%0t ResultSrc=%b WriteData=%d",
+
+$time,
+
+ResultSrc,
+
+write_data
+
+);
+
+end
+
+initial begin
+
+$dumpfile("write_back.vcd");
+
+$dumpvars(0,write_back_tb);
 
 end
 

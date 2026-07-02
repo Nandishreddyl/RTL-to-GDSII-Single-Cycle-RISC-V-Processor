@@ -1,0 +1,52 @@
+$date
+	Mon Jun 29 09:53:31 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module immediate_generator_tb $end
+$var wire 32 ! immediate [31:0] $end
+$var reg 32 " instruction [31:0] $end
+$scope module uut $end
+$var wire 32 # instruction [31:0] $end
+$var wire 7 $ opcode [6:0] $end
+$var reg 32 % immediate [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b1010 %
+b10011 $
+b101000001000001010010011 #
+b101000001000001010010011 "
+b1010 !
+$end
+#10000
+b1000 !
+b1000 %
+b11 $
+b100000001010001100000011 "
+b100000001010001100000011 #
+#20000
+b0 !
+b0 %
+b100011 $
+b10100010010000000100011 "
+b10100010010000000100011 #
+#30000
+b10000 !
+b10000 %
+b1100011 $
+b1000001000100001100011 "
+b1000001000100001100011 #
+#40000
+b1000 !
+b1000 %
+b1101111 $
+b100000000000000011101111 "
+b100000000000000011101111 #
+#50000

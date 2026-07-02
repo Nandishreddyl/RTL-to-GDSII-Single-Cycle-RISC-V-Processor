@@ -1,0 +1,21 @@
+38. Printing statistics.
+
+=== jump_adder ===
+
+   Number of wires:                191
+   Number of wire bits:            284
+   Number of public wires:           3
+   Number of public wire bits:      96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                220
+     $_ANDNOT_                      47
+     $_AND_                         13
+     $_NAND_                        18
+     $_NOR_                         28
+     $_ORNOT_                        8
+     $_OR_                          43
+     $_XNOR_                        34
+     $_XOR_                         29
+

@@ -20,6 +20,7 @@ data_memory uut(
     .MemWrite(MemWrite),
 
     .address(address),
+
     .write_data(write_data),
 
     .read_data(read_data)
@@ -32,52 +33,51 @@ initial begin
 
     clk = 0;
 
-    MemRead = 0;
-    MemWrite = 0;
-
-    //--------------------------------
-    // Store 55 at address 10
-    //--------------------------------
-
-    #10;
+    //---------------------------------
+    // Store 30 at Address 0
+    //---------------------------------
 
     MemWrite = 1;
-    address = 10;
-    write_data = 55;
-
-    #10;
-
-    MemWrite = 0;
-
-    //--------------------------------
-    // Read from address 10
-    //--------------------------------
-
-    MemRead = 1;
-    address = 10;
-
-    #10;
-
-    //--------------------------------
-    // Store 100 at address 20
-    //--------------------------------
-
     MemRead = 0;
 
-    MemWrite = 1;
-    address = 20;
-    write_data = 100;
+    address = 32'd0;
+
+    write_data = 32'd30;
 
     #10;
 
+    //---------------------------------
+    // Read Address 0
+    //---------------------------------
+
     MemWrite = 0;
-
-    //--------------------------------
-    // Read from address 20
-    //--------------------------------
-
     MemRead = 1;
-    address = 20;
+
+    address = 32'd0;
+
+    #10;
+
+    //---------------------------------
+    // Store 100 at Address 16
+    //---------------------------------
+
+    MemWrite = 1;
+    MemRead = 0;
+
+    address = 32'd16;
+
+    write_data = 32'd100;
+
+    #10;
+
+    //---------------------------------
+    // Read Address 16
+    //---------------------------------
+
+    MemWrite = 0;
+    MemRead = 1;
+
+    address = 32'd16;
 
     #10;
 
@@ -87,22 +87,32 @@ end
 
 initial begin
 
-    $monitor(
-    "Time=%0t Addr=%d MemRead=%b MemWrite=%b WriteData=%d ReadData=%d",
-    $time,
-    address,
-    MemRead,
-    MemWrite,
-    write_data,
-    read_data
-    );
+$monitor(
+
+"Time=%0t MemWrite=%b MemRead=%b Address=%d Write=%d Read=%d",
+
+$time,
+
+MemWrite,
+
+MemRead,
+
+address,
+
+write_data,
+
+read_data
+
+);
 
 end
 
 initial begin
 
-    $dumpfile("data_memory.vcd");
-    $dumpvars(0,data_memory_tb);
+$dumpfile("data_memory.vcd");
+
+$dumpvars(0,data_memory_tb);
+
 end
 
 endmodule

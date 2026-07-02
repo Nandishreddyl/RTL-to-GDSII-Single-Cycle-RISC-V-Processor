@@ -6,41 +6,54 @@ module data_memory(
     input MemWrite,
 
     input [31:0] address,
+
     input [31:0] write_data,
 
     output reg [31:0] read_data
 
 );
 
-reg [31:0] memory [0:255];
+    //---------------------------------
+    // Data Memory
+    //---------------------------------
 
-integer i;
+    reg [31:0] memory [0:255];
 
-initial begin
+    integer i;
 
-    for(i=0; i<256; i=i+1)
-        memory[i] = 0;
+    //---------------------------------
+    // Initialize Memory
+    //---------------------------------
 
-end
+    initial begin
 
-// Write Operation
-always @(posedge clk)
-begin
+        for(i = 0; i < 256; i = i + 1)
+            memory[i] = 32'd0;
 
-    if(MemWrite)
-        memory[address] <= write_data;
+    end
 
-end
+    //---------------------------------
+    // Write Operation
+    //---------------------------------
 
-// Read Operation
-always @(*)
-begin
+    always @(posedge clk) begin
 
-    if(MemRead)
-        read_data = memory[address];
-    else
-        read_data = 32'b0;
+        if(MemWrite)
+            memory[address[31:2]] <= write_data;
 
-end
+    end
+
+    //---------------------------------
+    // Read Operation
+    //---------------------------------
+
+    always @(*) begin
+
+        if(MemRead)
+            read_data = memory[address[31:2]];
+        else
+            read_data = 32'd0;
+
+    end
 
 endmodule

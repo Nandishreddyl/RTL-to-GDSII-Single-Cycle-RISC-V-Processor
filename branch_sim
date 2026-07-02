@@ -1,0 +1,60 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_000001c284fab870 .scope module, "branch_adder_tb" "branch_adder_tb" 2 3;
+ .timescale -9 -12;
+v000001c284fabe20_0 .net "branch_address", 31 0, L_000001c284fa65a0;  1 drivers
+v000001c284fabec0_0 .var "immediate", 31 0;
+v000001c284fa6500_0 .var "pc", 31 0;
+S_000001c284fabc90 .scope module, "uut" "branch_adder" 2 10, 3 1 0, S_000001c284fab870;
+ .timescale 0 0;
+    .port_info 0 /INPUT 32 "pc";
+    .port_info 1 /INPUT 32 "immediate";
+    .port_info 2 /OUTPUT 32 "branch_address";
+v000001c284fa6d40_0 .net "branch_address", 31 0, L_000001c284fa65a0;  alias, 1 drivers
+v000001c284faa3b0_0 .net "immediate", 31 0, v000001c284fabec0_0;  1 drivers
+v000001c2850c5900_0 .net "pc", 31 0, v000001c284fa6500_0;  1 drivers
+L_000001c284fa65a0 .arith/sum 32, v000001c284fa6500_0, v000001c284fabec0_0;
+    .scope S_000001c284fab870;
+T_0 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001c284fa6500_0, 0, 32;
+    %pushi/vec4 8, 0, 32;
+    %store/vec4 v000001c284fabec0_0, 0, 32;
+    %delay 10000, 0;
+    %pushi/vec4 16, 0, 32;
+    %store/vec4 v000001c284fa6500_0, 0, 32;
+    %pushi/vec4 12, 0, 32;
+    %store/vec4 v000001c284fabec0_0, 0, 32;
+    %delay 10000, 0;
+    %pushi/vec4 40, 0, 32;
+    %store/vec4 v000001c284fa6500_0, 0, 32;
+    %pushi/vec4 20, 0, 32;
+    %store/vec4 v000001c284fabec0_0, 0, 32;
+    %delay 10000, 0;
+    %vpi_call 2 32 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_000001c284fab870;
+T_1 ;
+    %vpi_call 2 38 "$monitor", "Time=%0t PC=%d Immediate=%d BranchAddress=%d", $time, v000001c284fa6500_0, v000001c284fabec0_0, v000001c284fabe20_0 {0 0 0};
+    %end;
+    .thread T_1;
+    .scope S_000001c284fab870;
+T_2 ;
+    %vpi_call 2 45 "$dumpfile", "branch_adder.vcd" {0 0 0};
+    %vpi_call 2 46 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001c284fab870 {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb/branch_adder_tb.v";
+    "rtl/branch_adder.v";

@@ -1,71 +1,149 @@
 module control_unit(
 
     input [6:0] opcode,
-    input [2:0] funct3,
-    input [6:0] funct7,
 
     output reg RegWrite,
     output reg MemRead,
     output reg MemWrite,
     output reg Branch,
+    output reg Jump,
 
-    output reg [2:0] ALUControl
+    output reg ALUSrc,
+
+    // Write Back Source
+    // 00 -> ALU Result
+    // 01 -> Memory Data
+    // 10 -> PC + 4
+    output reg [1:0] ResultSrc,
+
+    // ALU Operation
+    output reg [1:0] ALUOp
 
 );
 
-always @(*)
-begin
+always @(*) begin
+
+    //------------------------------------------
+    // Default Values
+    //------------------------------------------
 
     RegWrite = 0;
     MemRead  = 0;
     MemWrite = 0;
     Branch   = 0;
-    ALUControl = 3'b000;
+    Jump     = 0;
+
+    ALUSrc   = 0;
+
+    ResultSrc = 2'b00;
+
+    ALUOp = 2'b00;
+
+    //------------------------------------------
+    // Decode Opcode
+    //------------------------------------------
 
     case(opcode)
 
-        // R-Type
-        7'b0110011:
-        begin
+    //------------------------------------------
+    // R-Type Instructions
+    //------------------------------------------
 
-            RegWrite = 1;
+    7'b0110011:
+    begin
+        RegWrite = 1;
+        ALUSrc   = 0;
+        ResultSrc = 2'b00;
+        ALUOp    = 2'b10;
+    end
 
-            case({funct7,funct3})
+    //------------------------------------------
+    // I-Type (ADDI)
+    //------------------------------------------
 
-                10'b0000000_000:
-                    ALUControl = 3'b000; // ADD
+    7'b0010011:
+    begin
+        RegWrite = 1;
+        ALUSrc   = 1;
+        ResultSrc = 2'b00;
+        ALUOp    = 2'b11;
+    end
 
-                10'b0100000_000:
-                    ALUControl = 3'b001; // SUB
+    //------------------------------------------
+    // Load Word (LW)
+    //------------------------------------------
 
-                default:
-                    ALUControl = 3'b000;
+    7'b0000011:
+    begin
+        RegWrite = 1;
+        MemRead  = 1;
+        ALUSrc   = 1;
+        ResultSrc = 2'b01;
+        ALUOp    = 2'b00;
+    end
 
-            endcase
+    //------------------------------------------
+    // Store Word (SW)
+    //------------------------------------------
 
-        end
+    7'b0100011:
+    begin
+        MemWrite = 1;
+        ALUSrc   = 1;
+        ALUOp    = 2'b00;
+    end
 
-        // LW
-        7'b0000011:
-        begin
-            RegWrite = 1;
-            MemRead  = 1;
-            ALUControl = 3'b000;
-        end
+    //------------------------------------------
+    // Branch Equal (BEQ)
+    //------------------------------------------
 
-        // SW
-        7'b0100011:
-        begin
-            MemWrite = 1;
-            ALUControl = 3'b000;
-        end
+    7'b1100011:
+    begin
+        Branch = 1;
+        ALUOp  = 2'b01;
+    end
 
-        // BEQ
-        7'b1100011:
-        begin
-            Branch = 1;
-            ALUControl = 3'b001;
-        end
+    //------------------------------------------
+    // Jump and Link (JAL)
+    //------------------------------------------
+
+    7'b1101111:
+    begin
+        RegWrite = 1;
+        Jump     = 1;
+        ResultSrc = 2'b10;     // Write PC+4
+    end
+
+    //------------------------------------------
+    // Jump and Link Register (JALR)
+    //------------------------------------------
+
+    7'b1100111:
+    begin
+        RegWrite = 1;
+        Jump     = 1;
+        ALUSrc   = 1;
+        ResultSrc = 2'b10;     // Write PC+4
+    end
+
+    //------------------------------------------
+    // Default
+    //------------------------------------------
+
+    default:
+    begin
+        RegWrite = 0;
+        MemRead  = 0;
+        MemWrite = 0;
+        Branch   = 0;
+        Jump     = 0;
+
+        ALUSrc   = 0;
+
+        ResultSrc = 2'b00;
+
+        ALUOp = 2'b00;
+    end
 
     endcase
 

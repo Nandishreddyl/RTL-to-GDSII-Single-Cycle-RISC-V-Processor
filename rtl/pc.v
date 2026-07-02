@@ -1,15 +1,22 @@
-module pc (
+module pc(
+
     input clk,
     input reset,
+
+    input [31:0] next_pc,
+
     output reg [31:0] pc_out
+
 );
 
-always @(posedge clk or posedge reset)
-begin
+always @(posedge clk) begin
+
     if(reset)
-        pc_out <= 32'h00000000;
+        pc_out <= 32'd0;
+
     else
-        pc_out <= pc_out + 4;
+        pc_out <= next_pc;
+
 end
 
 endmodule

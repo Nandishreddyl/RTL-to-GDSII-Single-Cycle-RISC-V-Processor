@@ -1,0 +1,11 @@
+{
+    "DESIGN_NAME": "cpu_top",
+    "VERILOG_FILES": "dir::src/*.v",
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 10,
+    "FP_CORE_UTIL": 40,
+    "FP_ASPECT_RATIO": 1,
+    "FP_SIZING": "absolute",
+    "DIE_AREA": "0 0 3000 3000",
+    "DESIGN_IS_CORE": true
+}

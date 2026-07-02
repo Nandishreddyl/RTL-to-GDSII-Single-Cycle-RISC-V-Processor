@@ -1,0 +1,18 @@
+35. Printing statistics.
+
+=== immediate_generator ===
+
+   Number of wires:                136
+   Number of wire bits:            204
+   Number of public wires:           3
+   Number of public wire bits:      71
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                154
+     $_ANDNOT_                     101
+     $_AND_                          4
+     $_NAND_                         3
+     $_ORNOT_                       19
+     $_OR_                          27
+

@@ -1,0 +1,77 @@
+read_verilog ../rtl/alu.v
+read_verilog ../rtl/alu_control.v
+read_verilog ../rtl/alu_mux.v
+read_verilog ../rtl/control_unit.v
+read_verilog ../rtl/data_memory.v
+read_verilog ../rtl/immediate_generator.v
+read_verilog ../rtl/instruction_decoder.v
+read_verilog ../rtl/instruction_memory.v
+read_verilog ../rtl/jump_adder.v
+read_verilog ../rtl/pc.v
+read_verilog ../rtl/pc_mux.v
+read_verilog ../rtl/register_file.v
+read_verilog ../rtl/write_back.v
+read_verilog ../rtl/cpu_top.v
+read_verilog ../rtl/branch_adder.v
+# ==========================================================
+# Top Module
+# ==========================================================
+
+hierarchy -check -top cpu_top
+
+# ==========================================================
+# Generic Synthesis
+# ==========================================================
+
+proc
+opt
+fsm
+opt
+memory
+opt
+
+# ==========================================================
+# Synthesis
+# ==========================================================
+
+synth -top cpu_top
+
+# ==========================================================
+# Cleanup
+# ==========================================================
+
+opt_clean
+
+# ==========================================================
+# Statistics
+# ==========================================================
+
+stat
+
+# ==========================================================
+# Write Gate-Level Netlist
+# ==========================================================
+
+write_verilog cpu_top_synth.v
+show -format dot -prefix cpu_top cpu_top
+#==========================================
+# Synthesis Statistics Report
+#==========================================
+
+tee -o cpu_statistics.txt stat
+
+tee -o alu_statistics.txt stat alu
+tee -o alu_control_statistics.txt stat alu_control
+tee -o alu_mux_statistics.txt stat alu_mux
+tee -o branch_adder_statistics.txt stat branch_adder
+tee -o control_unit_statistics.txt stat control_unit
+tee -o data_memory_statistics.txt stat data_memory
+tee -o immediate_generator_statistics.txt stat immediate_generator
+tee -o instruction_decoder_statistics.txt stat instruction_decoder
+tee -o instruction_memory_statistics.txt stat instruction_memory
+tee -o jump_adder_statistics.txt stat jump_adder
+tee -o pc_statistics.txt stat pc
+tee -o pc_mux_statistics.txt stat pc_mux
+tee -o register_file_statistics.txt stat register_file
+tee -o write_back_statistics.txt stat write_back
+tee -o cpu_top_statistics.txt stat cpu_top
