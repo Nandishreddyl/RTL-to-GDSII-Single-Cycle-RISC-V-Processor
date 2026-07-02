@@ -1,0 +1,31 @@
+# Simulation
+*.vcd
+*.log
+*.jou
+*.str
+
+# Python
+__pycache__/
+
+# OpenLane runs
+runs/
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Vivado cache
+.cache/
+.hw/
+.ip_user_files/
+.Xil/
+
+# Backup files
+*.swp
